@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data files - keep raw listings out of Git
+data/raw/
+data/processed/
+*.xlsx
+*.xls
+*.csv
+
+# Trained models
+models/
+*.pkl
+*.joblib
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Editor and operating system files
+.vscode/
+.DS_Store
+Thumbs.db
