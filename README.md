@@ -26,3 +26,15 @@ Initial setup and dataset inspection.
 - Scikit-learn
 - Matplotlib
 - Git and GitHub
+
+## Development Progress
+
+- [x] Git repository initialized
+- [x] Initial commit created
+- [x] GitHub remote configured
+- [x] Project pushed to GitHub
+- [ ] Dataset cleaning
+- [ ] Exploratory data analysis
+- [ ] Machine learning models
+- [ ] Deep learning model
+- [ ] Model evaluation and comparison
