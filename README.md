@@ -38,3 +38,10 @@ Initial setup and dataset inspection.
 - [ ] Machine learning models
 - [ ] Deep learning model
 - [ ] Model evaluation and comparison
+
+## Data Cleaning Plan
+
+- Inspect missing values
+- Check duplicate listings
+- Investigate unrealistic prices and areas
+- Prepare separate datasets for apartments and houses/villas
