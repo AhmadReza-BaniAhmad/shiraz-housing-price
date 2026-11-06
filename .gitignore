@@ -10,13 +10,6 @@ env/
 # Jupyter
 .ipynb_checkpoints/
 
-# Data files - keep raw listings out of Git
-data/raw/
-data/processed/
-*.xlsx
-*.xls
-*.csv
-
 # Trained models
 models/
 *.pkl
