@@ -10,6 +10,9 @@ env/
 # Jupyter
 .ipynb_checkpoints/
 
+#saved_models
+saved_models/
+
 # Trained models
 models/
 *.pkl
