@@ -16,9 +16,10 @@ modeled separately because their features differ.
 
 ## Dataset
 
-- Source: for-sale listings of apartments and houses/villas in Shiraz, collected from Divar (Mehr 1405 / autumn 2026) with the scraper in (https://github.com/mobin-torabi/divar-house-scraper).
+- Source: for-sale listings of apartments and houses/villas in Shiraz, collected from Divar (Mehr 1405 / autumn 2026) with the separate [divar-house-scraper](https://github.com/mobin-torabi/divar-house-scraper) tool.
 - Raw data: **9,668 listings** (5,014 apartments, 4,654 houses/villas), 48 columns.
 - After cleaning: **4,915 apartments** (14 columns) and **4,558 houses/villas** (12 columns), about 98% of the raw data.
+- The raw scraped file is **not published** in this repository (see [Data and Privacy](#data-and-privacy)). The cleaned datasets are in `data/processed/`.
 - Target: `log(1 + price per m²)`; predictions are converted back to million toman per m².
 
 | Group | Predictors |
@@ -49,7 +50,7 @@ modeled separately because their features differ.
 ```
 shiraz-housing-price/
 ├── data/
-│   ├── raw/            # shiraz_listings.xlsx (scraper output)
+│   ├── raw/            # shiraz_listings.xlsx (NOT included; create it with the scraper)
 │   └── processed/      # apartment_clean.csv, villa_clean.csv
 ├── images/             # figures used in the report
 ├── notebooks/
@@ -73,16 +74,17 @@ shiraz-housing-price/
    pip install -r requirements.txt
    ```
 
-2. *(Optional)* Collect fresh data with the scraper ([divar-house-scraper](https://github.com/mobin-torabi/divar-house-scraper)). The result is an `.xlsx` file in the `Results/` folder; put it in `data/raw/` as `shiraz_listings.xlsx` (This action will indeed alter the results reported in the project):
+2. Choose how to run the project:
 
-   ```bash
-   python src/divar_scraper.py --city shiraz --all
-   ```
+   **Quick start — modeling only.** The cleaned datasets are included in `data/processed/`, so you can run `notebooks/modeling.ipynb` directly. It trains the five models for each property type, evaluates them and saves them to `saved_models/`.
 
-3. Run the notebooks in `notebooks/` in this order:
+   **Full pipeline — from raw data.** The raw data are not included. Collect them with the separate [divar-house-scraper](https://github.com/mobin-torabi/divar-house-scraper) (it is not part of this repository; follow its README) and put the resulting `.xlsx` file in `data/raw/` as `shiraz_listings.xlsx`. New listings will change the results reported here. Then run the notebooks in this order:
 
-   1. `data_audit.ipynb` — clean the data and write `data/processed/*.csv`, plus EDA figures
-   2. `modeling.ipynb` — train the five models for each property type, evaluate them and save them to `saved_models/`
+   1. `src/inspect_data.ipynb` — inspect the raw data
+   2. `notebooks/data_audit.ipynb` — clean the data and write `data/processed/*.csv`, plus EDA figures
+   3. `notebooks/modeling.ipynb` — train, evaluate and save the models
+
+3. Start Jupyter:
 
    ```bash
    jupyter notebook
@@ -146,6 +148,12 @@ Test-set results (MAE and RMSE in million toman per m², MAPE in %):
 ### Limitations
 
 Listing prices are asking prices, not final transaction prices, and the data cover a single time period. Adding geographic coordinates, collecting data over several periods and tuning hyperparameters could improve the results.
+
+## Data and Privacy
+
+- The data are publicly visible sale listings from Divar, collected only for educational and research purposes. No contact information (phone numbers, seller names) is collected by the scraper.
+- Text and identifier columns (title, description, listing URL, token) are removed during cleaning. The published files in `data/processed/` contain only property attributes and prices.
+- The raw scraped file is not published. Divar and its users own their listing content; if you collect data yourself, check Divar's terms of use first.
 
 
 ## Researcher

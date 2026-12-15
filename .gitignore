@@ -1,6 +1,9 @@
 # Python
 __pycache__/
 *.py[cod]
+*.egg-info/
+build/
+dist/
 
 # Virtual environments
 .venv/
@@ -10,13 +13,16 @@ env/
 # Jupyter
 .ipynb_checkpoints/
 
-#saved_models
-saved_models/
+# Raw scraped data (contains listing descriptions and URLs; not published)
+data/raw/
 
-# Trained models
+# Trained models (created by notebooks/modeling.ipynb)
+saved_models/
 models/
 *.pkl
 *.joblib
+*.keras
+*.h5
 
 # Secrets and local configuration
 .env
@@ -25,5 +31,6 @@ models/
 
 # Editor and operating system files
 .vscode/
+.idea/
 .DS_Store
 Thumbs.db
