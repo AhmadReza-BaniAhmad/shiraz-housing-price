@@ -52,7 +52,12 @@ shiraz-housing-price/
 ├── data/
 │   ├── raw/            # shiraz_listings.xlsx (NOT included; create it with the scraper)
 │   └── processed/      # apartment_clean.csv, villa_clean.csv
-├── images/             # figures used in the report
+├── images/             # figures used in the reports
+├── reports/
+│   ├── thesis.pdf               # bachelor's project report (Persian)
+│   ├── article.pdf              # article (Persian)
+│   ├── extended_abstract.pdf    # extended abstract (Persian)
+│   └── defense_slides.pdf       # defense presentation (Persian)
 ├── notebooks/
 │   ├── data_audit.ipynb     # cleaning and exploratory analysis
 │   └── modeling.ipynb       # training, evaluation, saved models
